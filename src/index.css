@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #6366f1;
+  --color-brand-light: #eef2ff;
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-pink: #ec4899;
+  --color-accent-orange: #f59e0b;
+}
+
+@layer base {
+  body {
+    @apply bg-[#fafafa] text-neutral-900 font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] rounded-[24px];
+}
+
+.glass-morphism {
+  @apply bg-white/40 backdrop-blur-lg border border-white/20 shadow-xl;
+}
+
+.gradient-brand {
+  @apply bg-gradient-to-br from-brand to-accent-purple;
+}
+
+.gradient-blue {
+  @apply bg-gradient-to-br from-accent-blue to-accent-purple;
+}
+
+.gradient-orange {
+  @apply bg-gradient-to-br from-accent-orange to-red-500;
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
