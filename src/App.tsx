@@ -119,7 +119,7 @@ const createEventTool: FunctionDeclaration = {
     type: Type.OBJECT,
     properties: {
       title: { type: Type.STRING, description: "Event title" },
-      date: { type: Type.STRING, description: "The day of the month (string, e.g., '15')" },
+      date: { type: Type.STRING, description: "The day of the month as a simple number string (e.g., '15'). Do not include month or year." },
       time: { type: Type.STRING, description: "Time range (e.g., '14:00 - 15:30')" },
       location: { type: Type.STRING, description: "Where the event takes place" },
       type: { type: Type.STRING, enum: ["Work", "Personal", "Wellness"], description: "Category" },
@@ -1520,6 +1520,7 @@ export default function App() {
                   className="w-full text-lg font-semibold border-none focus:ring-0 p-0 placeholder:text-neutral-300"
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && addTask()}
                 />
                 <textarea 
                   placeholder="Additional details..." 
@@ -1637,6 +1638,7 @@ export default function App() {
                   className="w-full text-lg font-semibold border-none focus:ring-0 p-0"
                   value={newNoteTitle}
                   onChange={(e) => setNewNoteTitle(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && addNote()}
                 />
                 <textarea 
                   placeholder="Start writing..." 
@@ -1743,6 +1745,7 @@ export default function App() {
                   className="w-full text-lg font-semibold border-none focus:ring-0 p-0"
                   value={newEventTitle}
                   onChange={(e) => setNewEventTitle(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && addEvent()}
                 />
                 <div className="flex items-center gap-3 p-3 bg-neutral-50 rounded-2xl">
                    <MapPin className="w-4 h-4 text-neutral-400" />
